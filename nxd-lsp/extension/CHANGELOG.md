@@ -6,6 +6,60 @@ This project follows the general structure recommended by Keep a Changelog.
 
 ---
 
+## [v0.3.0] - 2026-12-10
+
+### Added
+
+- Integrated the standalone, editor-neutral `nxdlang_lsp`
+  language server.
+- Added compiler-backed symbol hover information.
+- Added context-aware code completion.
+- Added LSP-based semantic token highlighting.
+- Added support for compiler diagnostics through the
+  Language Server Protocol.
+
+### Changed
+
+- Replaced the legacy extension-side Rust validator
+  architecture with a dedicated LSP client.
+- Centralized language semantics and compiler analysis
+  in `nxd_language`.
+- Moved language-server responsibilities to `nxdlang_lsp`.
+- Simplified the VS Code extension to focus on editor
+  integration, syntax definitions, and file icons.
+- Updated extension documentation to reflect the
+  three-repository architecture.
+- Updated VSIX packaging to remove the obsolete
+  Cargo build dependency.
+
+### Removed
+
+- Legacy `lsp_parser` Rust executable.
+- Legacy `lsp_validate` Rust executable.
+- Bundled Linux and Windows validator binaries.
+- Obsolete Cargo manifest and dependency lockfile.
+- Legacy JavaScript diagnostic providers.
+- Obsolete Rust build script.
+
+### Verified
+
+- Compiler-backed diagnostics and diagnostic hover.
+- Symbol hover information.
+- Context-aware code completion.
+- Semantic highlighting.
+- JavaScript syntax validation.
+- VS Code extension integration on Fedora Linux.
+
+### Distribution
+
+- The extension now uses the independently maintained
+  `nxdlang_lsp` language server.
+- VSIX packaging does not automatically compile or
+  bundle the language server.
+
+
+---
+
 **[v0.2.15] 10.28.2026**
 ### Added
 
