@@ -14,7 +14,7 @@ cargo build
 echo "================================="
 echo "Moving to LSP root"
 echo "================================="
-cd ~/Projects/nxdlang-extension/nxd-lsp/NXD
+cd ~/Projects/nxdlang-extension/nxd-lsp/extension
 
 echo "================================="
 echo "Building LSP"

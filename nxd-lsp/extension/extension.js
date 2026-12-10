@@ -1,9 +1,63 @@
 const vscode = require('vscode');
+const {
+    LanguageClient,
+    TransportKind
+} = require('vscode-languageclient/node');
 const cp = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
+let client;
+
+function getLspPath(extensionPath) {
+    const localLsp = path.join(
+        process.env.HOME || '',
+        'Projects',
+        'nxdlang_lsp',
+        'target',
+        'debug',
+        'nxdlang_lsp'
+    );
+
+    if (fs.existsSync(localLsp)) {
+        return localLsp;
+    }
+
+    return null;
+}
+
 function activate(context) {
+    const lspPath = getLspPath(context.extensionPath);
+
+    if (lspPath) {
+        const serverOptions = {
+            run: {
+                command: lspPath,
+                transport: TransportKind.stdio
+            },
+            debug: {
+                command: lspPath,
+                transport: TransportKind.stdio
+            }
+        };
+
+        const clientOptions = {
+            documentSelector: [
+                { scheme: 'file', language: 'nxd' }
+            ]
+        };
+
+        client = new LanguageClient(
+            'nxd',
+            'NXD Language Server',
+            serverOptions,
+            clientOptions
+        );
+
+        client.start();
+    }
+
+    /*
     const diagnostics =
         vscode.languages.createDiagnosticCollection('nxd');
 
@@ -42,9 +96,9 @@ function activate(context) {
 
     for (const document of vscode.workspace.textDocuments) {
         validate(document);
-    }
-
-    context.subscriptions.push(
+    }*/
+    
+   /* context.subscriptions.push(
         vscode.languages.registerInlineCompletionItemProvider(
             { language: 'nxd' },
             {
@@ -103,7 +157,7 @@ function activate(context) {
                         "GT",
                         "LT",
                         "GTE",
-                        "LT",
+                        "LTE",
                         "AND",
                         "OR",
                         "NOT",
@@ -143,7 +197,7 @@ function activate(context) {
                 }
             }
         )
-    );
+    );*/
 }
 
 function validateDocument(document, diagnostics, extensionPath) {
@@ -365,7 +419,11 @@ function createDiagnostic(
     return diagnostic;
 }
 
-function deactivate() {}
+function deactivate() {
+    if (client) {
+        return client.stop();
+    }
+}
 
 module.exports = {
     activate,

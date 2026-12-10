@@ -51,5 +51,8 @@
         "path": "./syntaxes/nxd.tmLanguage.json"
       }
     ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0"
   }
 }
