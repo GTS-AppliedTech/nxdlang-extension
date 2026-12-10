@@ -2,26 +2,17 @@
 set -e
 
 echo "================================="
-echo "Project root verification"
+echo "NXD VS Code Extension Packaging"
 echo "================================="
-cd ~/Projects/nxdlang-extension
 
-echo "================================="
-echo "Ensuring build integrity"
-echo "================================="
-cargo build
-
-echo "================================="
-echo "Moving to LSP root"
-echo "================================="
 cd ~/Projects/nxdlang-extension/nxd-lsp/extension
 
 echo "================================="
-echo "Building LSP"
+echo "Building VSIX Package"
 echo "================================="
+
 npx vsce package
 
 echo "================================="
-echo "NXD .vsix build completed!" 
+echo "NXD VSIX build completed!"
 echo "================================="
-

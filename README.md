@@ -9,91 +9,166 @@ implementation of NXD syntax and semantics.
 
 ## Project Scope
 
-This repository contains the editor-facing components of NXD tooling, including:
+This repository provides the Visual Studio Code integration
+for the NXD programming language.
 
-- VS Code extension integration
-- NXD syntax highlighting and language configuration
-- File icons and extension assets
-- LSP/parser bridge code
-- Prebuilt extension-side binaries where required for distribution
-- Extension packaging and release configuration
+Its responsibilities include:
 
-The core compiler, parser, semantic analysis, IR, diagnostics, and backend implementation remain in the `nxd_language` repository.
+- VS Code extension activation and LSP client integration
+- TextMate syntax highlighting
+- Semantic highlighting through nxdlang_lsp
+- Language configuration
+- NXD file icons and extension assets
+- Extension packaging and distribution
+
+NXD language tooling is organized across three repositories:
+
+- nxd_language: Compiler, parser, semantic analysis,
+  intermediate representation, and diagnostics.
+- nxdlang_lsp: Editor-neutral Language Server Protocol
+  implementation, including diagnostics, hover,
+  completion, and semantic highlighting.
+- nxdlang-extension: VS Code integration and presentation.
+
+The extension does not independently implement NXD
+language semantics or compile its own Rust validators.
 
 ---
 
-## Relationship to `nxd_language`
+## Repository Relationships
 
-The extension does not define NXD language semantics independently. Rust tooling in this repository consumes functionality exposed
-by the `nxd_language` crate so that editor diagnostics remain aligned with the compiler.
+NXD development is organized across three repositories,
+each with a distinct responsibility.
 
-Conceptually:
+### nxd_language
 
-```
+The authoritative implementation of NXD syntax,
+language semantics, compiler diagnostics, and code generation.
+
+### nxdlang_lsp
+
+The editor-neutral Language Server Protocol implementation.
+
+It consumes compiler functionality from nxd_language
+and exposes language intelligence to compatible editors.
+
+### nxdlang-extension
+
+The Visual Studio Code extension.
+
+It connects VS Code to nxdlang_lsp and provides
+editor-specific features such as file icons,
+TextMate syntax definitions, and language configuration.
+
+### Architecture
+
+```text
 nxd_language
     |
-    | compiler/parser/diagnostic APIs
+    | Compiler and semantic analysis APIs
+    v
+nxdlang_lsp
+    |
+    | Language Server Protocol
     v
 nxdlang-extension
     |
-    | editor integration
+    | VS Code integration
     v
-VS Code
+Visual Studio Code
 ```
 
-The resulting extension-side binaries should be distributable without requiring extension users to separately clone the
-`nxd_language` source repository.
+This separation keeps language semantics centralized
+in nxd_language while allowing different editors
+to consume the same language server.
 
 ---
 
 ## Repository Layout
 
-The exact layout may evolve as the repository is separated from the compiler, but the extension currently includes components 
-such as:
+The NXD VS Code extension is organized as follows:
 
-```
+```text
 nxdlang-extension/
-|-- LSP-test.nxd
-|-- NXD/
-|   |-- bin/
-|   |-- fileicons/
-|   |-- images/
-|   |-- syntaxes/
-|   |-- .vscodeignore
-|   |-- CHANGELOG.md
-|   |-- LICENSE.md
-|   |-- README.md
-|   |-- extension.js
-|   |-- language-configuration.json
-|   |-- lsp_parser.rs
-|   |-- package.json
-|   `-- vsc-extension-quickstart.md
-|-- README.md
-`-- CONTRIBUTING.md
+|-- nxd-lsp/
+|   |-- docs/
+|   |   |-- LSP_DIAGNOSTICS.md
+|   |   `-- vsc-extension-quickstart.md
+|   |-- extension/
+|   |   |-- fileicons/
+|   |   |-- images/
+|   |   |-- syntaxes/
+|   |   |-- .vscodeignore
+|   |   |-- CHANGELOG.md
+|   |   |-- extension.js
+|   |   |-- language-configuration.json
+|   |   |-- package.json
+|   |   `-- package-lock.json
+|   `-- LSP-test.nxd
+|-- scripts/
+|   `-- vsix.sh
+|-- CODE_OF_CONDUCT.md
+|-- CONTRIBUTING.md
+|-- LICENSE.md
+`-- README.md
 ```
+
+The extension contains no independent Rust parser,
+validator, or compiler implementation.
+
+Language intelligence is provided by the separate
+nxdlang_lsp server, which uses nxd_language as its
+authoritative compiler library.
+
 ---
 
 ## Building
 
-Development of the Rust-side tooling requires access to the `nxd_language` crate. During local development, the repositories can 
-be kept next to one another and the dependency can be configured as a local path dependency.
+The NXD VS Code extension is packaged independently
+from the NXD compiler and language server.
 
-For example:
+### Prerequisites
 
+- Node.js
+- npm
+- Visual Studio Code Extension Manager (vsce)
+
+### Packaging
+
+From the repository root, run:
+
+```bash
+./scripts/vsix.sh
 ```
-Projects/
-|-- nxd_language/
-`-- nxdlang-extension/
+
+The packaging script changes to the extension directory:
+
+```text
+nxd-lsp/extension/
 ```
 
-A local development dependency may then use:
+It then executes:
 
-```toml
-nxd_language = { path = "../nxd_language" }
+```bash
+npx vsce package
 ```
 
-For reproducible release builds, the dependency should instead be pinned to an appropriate published version, Git tag, or commit
-once that release workflow is established.
+This generates a `.vsix` package for installation
+or distribution.
+
+### Language Server
+
+The extension communicates with the separate
+`nxdlang_lsp` language server.
+
+The language server is developed and built independently
+from this repository.
+
+The compiler library, `nxd_language`, provides the
+underlying language semantics and compiler diagnostics.
+
+Packaging the VS Code extension does not automatically
+compile or bundle the language server.
 
 ---
 
