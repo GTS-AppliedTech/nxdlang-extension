@@ -6,6 +6,37 @@ This project follows the general structure recommended by Keep a Changelog.
 
 ---
 
+## [v0.3.2] - 2026-12-10
+
+### Added
+
+- Bundled optimized Linux x86_64 `nxdlang_lsp` executable.
+- Added automatic platform detection for Linux x64.
+- Added bundled language-server executable discovery.
+
+### Changed
+
+- Updated the VS Code extension to prioritize the bundled
+  Linux language server over the local development executable.
+- Preserved the existing development executable as a fallback.
+- Improved standalone extension distribution for Linux users.
+
+### Verified
+
+- Bundled Linux release executable launches successfully.
+- Compiler-backed diagnostics and diagnostic hover.
+- Symbol hover information.
+- Context-aware code completion.
+- Semantic highlighting.
+- VSCE recognizes the bundled executable for packaging.
+
+### Platform Support
+
+- Linux x86_64: Bundled executable verified on Fedora.
+- Windows and macOS: Standalone binaries not yet bundled.
+
+---
+
 ## [v0.3.1] - 2026-12-10
 
 ### Added
