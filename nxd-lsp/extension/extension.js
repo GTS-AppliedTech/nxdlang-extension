@@ -23,6 +23,19 @@ function getLspPath(extensionPath) {
   }
  }
 
+  // Prefer the bundled Windows x64 release executable.
+ if (process.platform === 'win32' && process.arch === 'x64') {
+  const bundledLsp = path.join(
+   extensionPath,
+   'bin',
+   'windows-x64',
+   'nxdlang_lsp.exe'
+  );
+
+  if (fs.existsSync(bundledLsp)) {
+   return bundledLsp;
+  }
+ }
  // Fall back to the local development executable.
  const localLsp = path.join(
   process.env.HOME || '',
