@@ -6,6 +6,38 @@ This project follows the general structure recommended by Keep a Changelog.
 
 ---
 
+## [v0.3.3] - 2026-12-10
+
+### Added
+
+- Bundled optimized Windows x64 `nxdlang_lsp.exe` executable.
+- Added automatic Windows x64 platform detection.
+- Extended bundled language-server support to Linux and Windows.
+
+### Changed
+
+- Updated executable selection to launch the appropriate
+  platform-specific language server.
+- Preserved the verified Linux x64 implementation.
+- Retained the local development executable fallback.
+
+### Verified
+
+- Windows 11 x64 language-server initialization.
+- Compiler-backed diagnostics and diagnostic hover.
+- Symbol hover information.
+- Context-aware code completion.
+- Semantic highlighting.
+- Linux x64 functionality previously verified on Fedora.
+
+### Platform Support
+
+- Linux x86_64: Supported and tested on Fedora.
+- Windows x86_64: Supported and tested on Windows 11.
+- macOS: Not yet bundled or verified.
+
+---
+
 ## [v0.3.2] - 2026-12-10
 
 ### Added

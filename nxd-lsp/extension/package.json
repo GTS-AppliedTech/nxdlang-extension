@@ -3,7 +3,7 @@
   "displayName": "nxd language",
   "description": "Official VS Code language support for the NXD programming language.",
   "publisher": "nxdlang",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "icon": "images/icon.png",
   "repository": {
     "type": "git",
