@@ -24,9 +24,10 @@ function getLspPath(extensionPath) {
 
     return null;
 }
+    function activate(context) {
 
-function activate(context) {
     const lspPath = getLspPath(context.extensionPath);
+
 
     if (lspPath) {
         const serverOptions = {
@@ -56,3 +57,13 @@ function activate(context) {
         client.start();
     }
 }
+function deactivate() {
+ if (client) {
+  return client.stop();
+ }
+}
+
+module.exports = {
+ activate,
+ deactivate
+};

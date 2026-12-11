@@ -6,7 +6,7 @@ This project follows the general structure recommended by Keep a Changelog.
 
 ---
 
-## [v0.3.0] - 2026-12-10
+## [v0.3.1] - 2026-12-10
 
 ### Added
 

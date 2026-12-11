@@ -261,4 +261,4 @@ the original `lsp_validate` binaries.
 ---
 
 ## Version
-**Current extension version: v0.3.0**
+**Current extension version: v0.3.1**
