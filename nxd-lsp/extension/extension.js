@@ -9,48 +9,44 @@ const fs = require('fs');
 let client;
 
 function getLspPath(extensionPath) {
- // Prefer the bundled Linux x64 release executable.
- if (process.platform === 'linux' && process.arch === 'x64') {
-  const bundledLsp = path.join(
-   extensionPath,
-   'bin',
-   'linux-x64',
-   'nxdlang_lsp'
-  );
+    // Explicit development override.
+    const developmentLsp = process.env.NXD_LSP_DEV_PATH;
 
-  if (fs.existsSync(bundledLsp)) {
-   return bundledLsp;
-  }
- }
+    if (developmentLsp && fs.existsSync(developmentLsp)) {
+        return developmentLsp;
+    }
 
-  // Prefer the bundled Windows x64 release executable.
- if (process.platform === 'win32' && process.arch === 'x64') {
-  const bundledLsp = path.join(
-   extensionPath,
-   'bin',
-   'windows-x64',
-   'nxdlang_lsp.exe'
-  );
+    // Default platform binaries.
+    const binaries = {
+        'linux-x64': 'linux-x64/nxdlang_lsp',
+        'linux-arm64': 'linux-arm64/nxdlang_lsp',
+        'linux-ia32': 'linux-ia32/nxdlang_lsp',
+        'win32-x64': 'windows-x64/nxdlang_lsp.exe',
+        'win32-ia32': 'windows-ia32/nxdlang_lsp.exe'
+    };
 
-  if (fs.existsSync(bundledLsp)) {
-   return bundledLsp;
-  }
- }
- // Fall back to the local development executable.
- const localLsp = path.join(
-  process.env.HOME || '',
-  'Projects',
-  'nxdlang_lsp',
-  'target',
-  'debug',
-  'nxdlang_lsp'
- );
+    // Optional Windows GNU binaries.
+    const gnuBinaries = {
+        'win32-x64': 'windows-x64-gnu/nxdlang_lsp.exe',
+        'win32-ia32': 'windows-ia32-gnu/nxdlang_lsp.exe'
+    };
 
- if (fs.existsSync(localLsp)) {
-  return localLsp;
- }
+    const platformKey = `${process.platform}-${process.arch}`;
 
- return null;
+    // GNU is explicitly selected through an environment variable.
+    const useGnu = process.env.NXD_LSP_WINDOWS_ABI === 'gnu';
+
+    const binary = useGnu
+        ? gnuBinaries[platformKey] || binaries[platformKey]
+        : binaries[platformKey];
+
+    if (!binary) {
+        return null;
+    }
+
+    const bundledLsp = path.join(extensionPath, 'bin', binary);
+
+    return fs.existsSync(bundledLsp) ? bundledLsp : null;
 }
 
 function deactivate() {
