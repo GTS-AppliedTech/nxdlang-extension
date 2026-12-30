@@ -1,8 +1,42 @@
-# Change Log
+# Changelog
 
-All notable changes to the NXD Visual Studio Code extension are documented in this file.
+All notable changes to the NXD Visual Studio Code extension are documented here.
 
-This project follows the general structure recommended by Keep a Changelog.
+## [0.4.1] - 2026-12-29
+
+### Security
+
+- Updated the transitive `minimatch` dependency from 11.0.12 to 11.0.31.
+- Updated associated transitive dependencies:
+  - `@isaacs/nonrecursive-glob-match` to 1.1.14.
+  - `brace-expansion` to 5.1.6.
+- Addressed the reported moderate-severity Dependabot security alert.
+
+### Maintenance
+
+- Updated dependency lockfile.
+- No changes to NXD language semantics or language-server functionality.
+
+## [0.4.0] - 2026-12-27
+
+### Added
+
+- Bundled Linux AArch64 and i686 language-server executables.
+- Bundled Windows i686 MSVC language-server executable.
+- Added Windows GNU language-server variants for x86_64 and i686.
+- Expanded platform-selection support for bundled language-server executables.
+- Added Windows GNU runtime selection through `NXD_LSP_WINDOWS_ABI`.
+
+### Changed
+
+- Expanded bundled language-server distribution to seven platform variants.
+- Updated bundled language-server executables to NXD LSP v0.2.0.
+- Preserved development-server override support through `NXD_LSP_DEV_PATH`.
+
+### Notes
+
+- Platform compatibility testing remains ongoing.
+- Linux musl builds are distributed separately through NXD Language Server releases and are not currently bundled with the extension.
 
 ---
 
