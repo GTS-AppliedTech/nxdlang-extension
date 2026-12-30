@@ -2,6 +2,24 @@
 
 All notable changes to the NXD Visual Studio Code extension are documented here.
 
+## [0.4.2] 2026-12-30
+
+### Changed
+
+- Replaced bundled Linux GNU language-server binaries with
+  statically linked musl builds for x86_64, i686, and ARM64.
+- Expanded potential compatibility across GNU/Linux and
+  musl-based Linux distributions.
+- Preserved existing Linux platform-selection behavior.
+- Kept Windows MSVC and GNU binaries unchanged.
+
+### Compatibility
+
+- x86_64 and i686 musl binaries have passed editor integration
+  testing on fedora Linux and Ubuntu Linux.
+- ARM64 musl runtime compatibility remains unverified.
+- Additional distribution and architecture testing is ongoing.
+
 ## [0.4.1] - 2026-12-29
 
 ### Security

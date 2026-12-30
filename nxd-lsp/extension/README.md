@@ -79,6 +79,6 @@ For current implementation details, consult the NXD repositories and project doc
 
 ## Version
 
-**Current extension version:** v0.4.1
+**Current extension version:** v0.4.2
 
 *The NXD language server is versioned and released independently of the Visual Studio Code extension.*
